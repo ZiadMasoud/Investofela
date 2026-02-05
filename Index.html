@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Personal Portfolio Dashboard</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <!-- Hamburger Menu for Mobile -->
+    <button class="hamburger-mobile" id="hamburger-mobile">☰</button>
+
+    <!-- ================= NAVIGATION ================= -->
+    <aside class="sidebar" id="sidebar">
+      <h2 class="app-title">InvestoFela</h2>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="portfolio">Portfolio</button>
+        <button class="nav-btn" data-tab="transactions">Transactions</button>
+        <button class="nav-btn" data-tab="analytics">Analytics</button>
+        <button class="nav-btn" data-tab="settings">Settings</button>
+      </nav>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="app-container">
+      <!-- ===== DASHBOARD ===== -->
+      <section id="tab-dashboard" class="tab-view active">
+        <h1 class="page-title">Portfolio Overview</h1>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Deposits</span>
+            <span class="kpi-value" id="kpi-total-deposits">—</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Total Investments</span>
+            <span class="kpi-value" id="kpi-total-investments">—</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">Portfolio Value</span>
+            <span class="kpi-value" id="kpi-portfolio-value">—</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-label">PnL</span>
+            <span class="kpi-value" id="kpi-pnl">—</span>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h3>Portfolio Performance</h3>
+            <canvas id="portfolio-performance-chart"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h3>Total Deposits Over Time</h3>
+            <canvas id="deposits-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="table-card">
+          <h3>Recent Transactions</h3>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Asset</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-transactions-body">
+              <!-- JS injects rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== PORTFOLIO ===== -->
+      <section id="tab-portfolio" class="tab-view">
+        <h1 class="page-title">Portfolio Structure</h1>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Asset</th>
+                <th>Quantity</th>
+                <th>Avg Cost</th>
+                <th>Current Price</th>
+                <th>PnL</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-table-body">
+              <!-- JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== TRANSACTIONS ===== -->
+      <section id="tab-transactions" class="tab-view">
+        <h1 class="page-title">Transactions</h1>
+
+        <!-- Add / Edit Transaction -->
+        <div class="form-card">
+          <h3>Add / Edit Transaction</h3>
+
+          <form id="transaction-form">
+            <input type="date" id="tx-date" required />
+
+            <select id="tx-type">
+              <option value="deposit">Deposit</option>
+              <option value="investment">Investment</option>
+              <option value="withdrawal">Withdrawal</option>
+            </select>
+
+            <select id="tx-category">
+              <!-- Categories from settings -->
+            </select>
+
+            <input type="text" id="tx-asset" placeholder="Asset name" />
+            <input type="number" id="tx-amount" placeholder="Amount" />
+
+            <button type="submit">Save Transaction</button>
+          </form>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Asset</th>
+                <th>Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-table-body">
+              <!-- JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== ANALYTICS ===== -->
+      <section id="tab-analytics" class="tab-view">
+        <h1 class="page-title">Analytics</h1>
+
+        <div class="chart-card">
+          <canvas id="allocation-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section id="tab-settings" class="tab-view">
+        <h1 class="page-title">Settings</h1>
+
+        <!-- Categories -->
+        <div class="settings-card">
+          <h3>Categories</h3>
+
+          <table class="data-table" id="categories-table">
+            <thead>
+              <tr>
+                <th>Category Name</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categories-list">
+              <!-- JS -->
+            </tbody>
+          </table>
+
+          <input
+            type="text"
+            id="new-category-name"
+            placeholder="New category"
+          />
+          <button id="add-category-btn">Add Category</button>
+        </div>
+
+        <!-- Data -->
+        <div class="settings-card">
+          <h3>Data Management</h3>
+
+          <button id="export-json-btn" class="export-btn">Export JSON</button>
+          <button id="import-json-btn" class="import-btn">Import JSON</button>
+          <input type="file" id="import-json-input" accept="application/json" style="display: none;" />
+
+          <button class="danger-btn" id="reset-database-btn">
+            Reset Database
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Reset Warning Modal -->
+    <div id="reset-modal" class="modal">
+      <div class="modal-content">
+        <h3>Warning!</h3>
+        <p>Are you sure you want to reset all data? This action cannot be undone.</p>
+        <button id="confirm-reset-btn" class="danger-btn">Yes, Reset</button>
+        <button id="cancel-reset-btn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script src="app.js"></script>
+  </body>
+</html>
