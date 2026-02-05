@@ -3,9 +3,7 @@
 A modern, responsive portfolio management dashboard for tracking investments, deposits, and portfolio performance.
 ## Live Demo
 
-[🚀 **Live Demo**](YOUR_LIVE_DEMO_URL_HERE)
-
-*Replace `YOUR_LIVE_DEMO_URL_HERE` with your actual demo link*
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Available-brightgreen)](https://ziadmasoud.github.io/Investofela/)
 
 ## Features
 
